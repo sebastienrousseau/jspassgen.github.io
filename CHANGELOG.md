@@ -21,6 +21,9 @@ All notable changes to jspassgen.com are documented here.
 - Comments in highlighted code blocks use the theme's muted ink, 7.7:1
   in light and 8.3:1 in dark; the generator's own comment colour was
   6.9:1 and 6.5:1 on this surface (WCAG 1.4.6).
+- Brackets in highlighted code no longer take the page sections'
+  vertical padding; their boxes covered nearby tokens, which axe could
+  not then measure on the documentation page.
 - `VERSION` reads 0.0.25.
 
 ### Added
