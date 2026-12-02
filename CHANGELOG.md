@@ -6,6 +6,26 @@ All notable changes to jspassgen.com are documented here.
 
 ## [0.0.25] - Unreleased
 
+### Changed
+
+- The layouts now come from the jspassgen-site theme in
+  ssg-themes.github.io. CI checks the theme out at a pinned commit and
+  fails when `_layouts/` differ; `make theme-sync` copies a theme
+  change in.
+- Built with ssg 0.0.77, the latest release, up from 0.0.76. All three
+  workflows pin the 0.0.77 archive by SHA-256.
+- Wide-gamut screens get Display P3 accent and focus colours at
+  unchanged luminance. Contrast ratios are unchanged.
+- The light/dark control is the 44px round button every ssg-themes
+  theme uses, and the top-bar links are at least 44px wide (WCAG 2.5.5).
+- `VERSION` reads 0.0.25.
+
+### Added
+
+- `scripts/check-seo.py` runs in `make build` and fails on non-canonical
+  internal links, sitemap entries, hreflang or og:url, and
+  development-host URLs.
+
 ### Fixed
 
 - The release notes' checksums list `SHA256SUMS` itself, so every
