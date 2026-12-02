@@ -12,6 +12,12 @@ the npm registry.
 
 - Content lives in `_posts/`, layouts in `_layouts/`. `docs/` is build
   output: never edit or commit it.
+- `_layouts/` is a copy of `themes/jspassgen-site` in
+  [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+  Change a layout there first, then run `make theme-sync
+  THEME_DIR=<checkout>/themes/jspassgen-site` here and bump `THEME_SHA`
+  in `.github/workflows/quality-gate.yml` in the same pull request; CI
+  fails when the two differ.
 - Facts about jspassgen come from its source, README, CHANGELOG and
   SECURITY.md (default branch `main`), or from the npm registry. Leave
   out anything you cannot check.
