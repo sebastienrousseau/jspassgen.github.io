@@ -18,6 +18,9 @@ All notable changes to jspassgen.com are documented here.
   unchanged luminance. Contrast ratios are unchanged.
 - The light/dark control is the 44px round button every ssg-themes
   theme uses, and the top-bar links are at least 44px wide (WCAG 2.5.5).
+- Comments in highlighted code blocks use the theme's muted ink, 7.7:1
+  in light and 8.3:1 in dark; the generator's own comment colour was
+  6.9:1 and 6.5:1 on this surface (WCAG 1.4.6).
 - `VERSION` reads 0.0.25.
 
 ### Added
