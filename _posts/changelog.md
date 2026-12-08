@@ -2,8 +2,8 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Changelog: recent jspassgen releases | jspassgen"
-description: "What changed in recent jspassgen releases, from the repository's CHANGELOG: build provenance, CodeQL and documentation fixes, and the scoped npm name."
-keywords: "jspassgen changelog, jspassgen release notes, jspassgen 0.0.24"
+description: "What changed in recent jspassgen releases, from the repository's CHANGELOG: the web version's new host, build provenance and the scoped npm name."
+keywords: "jspassgen changelog, jspassgen release notes, jspassgen 0.0.25"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -22,7 +22,7 @@ app_os: "Node.js 22 or newer"
 app_language: "JavaScript"
 repo_url: "https://github.com/sebastienrousseau/jspassgen"
 download_url: "https://www.npmjs.com/package/@sebastienrousseau/jspassgen"
-app_version: "0.0.24"
+app_version: "0.0.25"
 app_license_url: "https://www.apache.org/licenses/LICENSE-2.0"
 app_license_url_alt: "https://opensource.org/licenses/MIT"
 author_type: "Person"
@@ -81,6 +81,23 @@ copyright_holder: "Sebastien Rousseau"
 licence_note: "jspassgen is free software under the Apache License 2.0 or the MIT licence, at your option."
 footer_tagline: "Made with ❤️ in London."
 ---
+## 0.0.25, 7 December 2026
+
+- **Web version on Cloudflare:** the web version moves from GitHub Pages
+  at doc.jspassgen.com to Cloudflare Workers static assets at
+  [docs.jspassgen.com](https://docs.jspassgen.com/). It sends a
+  Content-Security-Policy and HSTS, and a missing page answers with
+  status 404. doc.jspassgen.com redirects to the same path on the new
+  host.
+- **Dependency advisories:** npm overrides raise `glob` to ^14.0.6 and
+  `minimatch` to ^11.0.10 and add `cross-spawn` ^7.1.2, moving the
+  lockfile off the versions named in
+  [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c),
+  [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw),
+  [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+  and [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh).
+- **No API change:** the package exposes the same API as 0.0.24.
+
 ## 0.0.24, 21 November 2026
 
 - **Build provenance:** every release now carries the SLSA build
