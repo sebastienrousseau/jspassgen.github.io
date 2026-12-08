@@ -19,7 +19,7 @@ lead: "Short and plain: the software and this site are offered as they are."
 
 jspassgen is free software under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) or the
-[MIT licence](https://opensource.org/licenses/MIT), at your option. You may
+[MIT licence](https://opensource.org/license/mit), at your option. You may
 use, study, share and change it on the terms of either licence, which come
 with no warranty.
 

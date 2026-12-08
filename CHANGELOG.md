@@ -60,6 +60,8 @@ All notable changes to jspassgen.com are documented here.
 - Every page title is 60 characters or fewer and every description 110
   to 160 (WEBSITE-STANDARD section 4); five titles and ten descriptions
   were out of range.
+- The terms page links the MIT licence at its current opensource.org
+  URL, not one that redirects.
 - The privacy page and "Made with SSG" say the site is served by
   Cloudflare, and that its images come from cloudcdn.pro.
 - `/security.txt` was an empty file; it is now the same file as
