@@ -53,8 +53,10 @@ the clipboard yourself sooner.
 
 ## How do I report a vulnerability?
 
-Email **hello@jspassgen.com**, the address in jspassgen's
-[security policy](https://github.com/sebastienrousseau/jspassgen/security/policy), with a description, steps to
+Use jspassgen's
+[private advisory form](https://github.com/sebastienrousseau/jspassgen/security/advisories/new),
+or email **sebastienrousseau@users.noreply.github.com**, as the
+[security policy](https://github.com/sebastienrousseau/jspassgen/security/policy) says. Include a description, steps to
 reproduce and the impact. Do not open a public issue for a vulnerability.
 Machine-readable contact details are in
 [/.well-known/security.txt](/.well-known/security.txt).

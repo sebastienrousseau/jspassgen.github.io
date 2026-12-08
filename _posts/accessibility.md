@@ -34,6 +34,6 @@ an issue.
 
 ## How do I report a barrier?
 
-Email hello@jspassgen.com or
+Email sebastienrousseau@users.noreply.github.com or
 [open an issue](https://github.com/sebastienrousseau/jspassgen.github.io/issues)
 describing the page and the problem, and it will be fixed.

@@ -1,6 +1,6 @@
 # RFC 9116 Coordinated Vulnerability Disclosure Metadata
 Contact: https://github.com/sebastienrousseau/jspassgen/security/advisories/new
-Contact: mailto:hello@jspassgen.com
+Contact: mailto:sebastienrousseau@users.noreply.github.com
 Expires: 2027-11-30T00:00:00.000Z
 Preferred-Languages: en, fr
 Canonical: https://jspassgen.com/.well-known/security.txt

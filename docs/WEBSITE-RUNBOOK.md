@@ -8,7 +8,7 @@ Last verified: 2026-12-08
 Part 2 of `WEBSITE-STANDARD.md`, filled in for this site. Output
 directory: `public`. Security contact:
 `https://github.com/sebastienrousseau/jspassgen/security/advisories/new`
-(then `mailto:hello@jspassgen.com`). Policy:
+(then `mailto:sebastienrousseau@users.noreply.github.com`). Policy:
 <https://github.com/sebastienrousseau/jspassgen/security/policy>.
 Retired paths: none on jspassgen.com. The reference documentation lives
 at docs.jspassgen.com (the `jspassgen-docs` Worker, from the jspassgen
@@ -88,8 +88,8 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   Policy https://github.com/sebastienrousseau/jspassgen/security/policy,
   Expires 2027-11-30 (`.well-known/security.txt`, copied to the output
   and to the root `security.txt` by post-build.py; both 200 on the
-  preview). The second Contact, `mailto:hello@jspassgen.com`, cannot
-  receive mail while the domain has a null MX: owner decision.
+  preview). The second Contact is
+  `mailto:sebastienrousseau@users.noreply.github.com`.
 
 ## 3. Build
 - [x] ssg at the latest release, pinned in mise (2026-12-08

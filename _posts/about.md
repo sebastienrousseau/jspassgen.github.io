@@ -33,7 +33,7 @@ sebastienrousseau. The first commit was made in April 2022.
 | **Latest release** | [0.0.24](https://github.com/sebastienrousseau/jspassgen/releases/tag/v0.0.24), 21 November 2026 |
 | **Source** | [github.com/sebastienrousseau/jspassgen](https://github.com/sebastienrousseau/jspassgen) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/jspassgen/security/policy) |
-| **Contact** | hello@jspassgen.com |
+| **Contact** | sebastienrousseau@users.noreply.github.com |
 
 ## How is it versioned?
 
@@ -44,8 +44,9 @@ upgrading.
 ## How do I get in touch?
 
 - **Bugs and feature requests:** [open an issue](https://github.com/sebastienrousseau/jspassgen/issues).
-- **Security problems:** email hello@jspassgen.com, as the
-  [security page](/security/) explains. Do not use a public issue.
+- **Security problems:** use the
+  [private advisory form](https://github.com/sebastienrousseau/jspassgen/security/advisories/new),
+  or email sebastienrousseau@users.noreply.github.com, as the [security page](/security/) explains. Do not use a public issue.
 - **Mistakes on this website:** [open an issue on the site's
   repository](https://github.com/sebastienrousseau/jspassgen.github.io/issues).
-- **Anything else:** email hello@jspassgen.com.
+- **Anything else:** email sebastienrousseau@users.noreply.github.com.
