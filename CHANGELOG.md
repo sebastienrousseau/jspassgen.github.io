@@ -8,6 +8,10 @@ All notable changes to jspassgen.com are documented here.
 
 ### Changed
 
+- The layouts come from the renamed, brand-free `keystone` theme
+  (formerly `jspassgen-site`) in ssg-themes.github.io. The product
+  copy the old layouts printed now lives in each page's front matter,
+  so the pages render as before.
 - GitHub Pages no longer deploys: `pages.yml` is removed and `main`
   deploys only the `jspassgen` Worker. The last Pages deployment stays
   as the fallback until jspassgen.com is verified on the Worker; the

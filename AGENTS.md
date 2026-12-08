@@ -17,10 +17,10 @@ the npm registry.
   (`wrangler.jsonc`, `.github/workflows/deploy-cloudflare.yml`), not
   GitHub Pages. Every image (logo, favicon, Open Graph cards) comes from
   cloudcdn.pro; the build publishes none.
-- `_layouts/` is a copy of `themes/jspassgen-site` in
+- `_layouts/` is a copy of `themes/keystone` in
   [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
   Change a layout there first, then run `make theme-sync
-  THEME_DIR=<checkout>/themes/jspassgen-site` here and bump `THEME_SHA`
+  THEME_DIR=<checkout>/themes/keystone` here and bump `THEME_SHA`
   in `.github/workflows/quality-gate.yml` in the same pull request; CI
   fails when the two differ.
 - Facts about jspassgen come from its source, README, CHANGELOG and

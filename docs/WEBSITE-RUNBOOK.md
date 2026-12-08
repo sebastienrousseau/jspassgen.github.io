@@ -120,10 +120,9 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
 - [x] llms.txt (written by post-build.py from the sitemap entries).
 - [ ] Every external link 200; forms post to real endpoints. 2026-12-08:
   21 distinct external links; 17 answer 200, the terms page's MIT link
-  was moved to its 200 URL. Remaining: the footer's
-  `https://doc.jspassgen.com/` (301 to docs.jspassgen.com) comes from the
-  jspassgen-site theme and changes there; npmjs.com answers 403 to
-  scripts (bot protection) and GitHub's `issues/new/choose` 302 to sign
+  was moved to its 200 URL, and the footer links docs.jspassgen.com
+  directly (its `docs_url` front-matter key). Remaining: npmjs.com
+  answers 403 to scripts (bot protection) and GitHub's `issues/new/choose` 302 to sign
   in when signed out, both fine in a browser. The site has no form.
 - [ ] Image alt, width and height; social cards. The logo has alt, width
   and height and comes from cloudcdn.pro; every page's Open Graph card

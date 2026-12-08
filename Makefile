@@ -8,7 +8,7 @@ help:
 	@echo "make serve  - build, then serve public/ on http://127.0.0.1:8000"
 	@echo "make og-cards - render each page's social card into _build/og/ for cloudcdn.pro"
 	@echo "make screenshot - render static/images/screenshot.png from the build"
-	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/jspassgen-site - copy _layouts/ from the theme"
+	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/keystone - copy _layouts/ from the theme"
 	@echo "make clean  - remove build output"
 
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
@@ -37,7 +37,7 @@ og-cards: build
 screenshot: build
 	scripts/screenshot.sh
 
-# The layouts come from themes/jspassgen-site in ssg-themes.github.io.
+# The layouts come from themes/keystone in ssg-themes.github.io.
 # Copy them over _layouts/ and show what changed; CI runs the same
 # target against the commit pinned in quality-gate.yml.
 theme-sync:
