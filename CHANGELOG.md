@@ -57,6 +57,11 @@ All notable changes to jspassgen.com are documented here.
 
 ### Fixed
 
+- `/security.txt` was an empty file; it is now the same file as
+  `/.well-known/security.txt`. Its `Expires` is under a year ahead
+  (2027-11-30), and the first `Contact` is the jspassgen private
+  vulnerability report form, which the package's security policy
+  lists first.
 - The release notes' checksums list `SHA256SUMS` itself, so every
   asset attached to a release has its SHA-256 in the notes. The 0.0.23
   and 0.0.24 notes omitted it; the 0.0.24 notes were corrected.

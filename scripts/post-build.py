@@ -11,7 +11,8 @@
   which would otherwise block those images.
 - Writes one sitemap.xml for the whole site, dated by the last commit,
   so a rebuild of the same commit produces the same file.
-- Writes llms.txt, and copies robots.txt, .well-known/,
+- Writes llms.txt, and copies robots.txt, .well-known/ (and its
+  security.txt to the root),
   static/ (site files such as a logo) and 404.html into the output.
 - Fails the build unless ssg's own 10-pillar quality gate passed 10/10.
 """
@@ -173,6 +174,8 @@ def write_sitemap(entries: list[tuple[str, str]], date: str) -> None:
 def copy_site_files(entries: list[tuple[str, str]]) -> None:
     shutil.copy2("robots.txt", OUT / "robots.txt")
     shutil.copytree(".well-known", OUT / ".well-known", dirs_exist_ok=True)
+    # RFC 9116 allows the root copy; ssg writes an empty one.
+    shutil.copy2(".well-known/security.txt", OUT / "security.txt")
     if Path("static").is_dir():
         shutil.copytree("static", OUT, dirs_exist_ok=True)
     # Workers static assets (not_found_handling "404-page") serve the root
