@@ -10,6 +10,12 @@ All notable changes to jspassgen.com are documented here.
 
 - `VERSION` reads 0.0.26.
 
+### Removed
+
+- The GitHub Pages site, kept as a fallback until the first release on
+  Cloudflare Workers, is deleted; jspassgen.com is served only by the
+  `jspassgen` Worker.
+
 ## [0.0.25] - 2026-12-08
 
 ### Changed

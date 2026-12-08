@@ -31,12 +31,12 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   (2026-12-08: the `feat/v0.0.25` pushes deployed `jspassgen-preview`
   with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; values never
   read. `gh secret list` could not run: gh was unavailable).
-- [ ] GitHub Pages kept as fallback until one release has shipped.
-  The Pages workflow is removed in 0.0.25, so main deploys only the
-  Worker; the last Pages deployment stays configured as the fallback
-  until the live domain is verified on the Worker, then the Pages site
-  is deleted (`gh api -X DELETE repos/sebastienrousseau/jspassgen.github.io/pages`,
-  in the owner's finish script). Pending.
+- [x] GitHub Pages deleted after the first Worker release (2026-12-08,
+  `gh api -X DELETE repos/sebastienrousseau/jspassgen.github.io/pages`,
+  at the owner's request). Before: Pages `built`, custom domain
+  jspassgen.com, never served it (the apex and www resolve to
+  Cloudflare). After: the Pages API answers 404, and `/`, `/about/`
+  and www answer from Cloudflare with `softwareVersion` 0.0.25.
 
 ## 2. Cloudflare zone
 - [ ] DNSSEC on, DS at registrar, AD returned. Pending: owner zone script
