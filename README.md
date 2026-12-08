@@ -79,12 +79,13 @@ or with `cargo install ssg --locked`.
 
 ## Requirements
 
-- The latest ssg, 0.0.77, on `PATH`. CI installs the 0.0.77 release and
-  checks the archive against a pinned SHA-256; the pin moves up when a
-  newer ssg ships.
+- The latest ssg, 0.0.77, installed by mise (`mise install` reads
+  `mise.toml`). CI installs the 0.0.77 release and checks the archive
+  against a pinned SHA-256; the pins move up together when a newer ssg
+  ships.
 - Python 3.11 or newer, for the build scripts (they use `tomllib`).
-- Chrome or Chromium, for the per-page social images in `make build` and
-  for `make screenshot`. Set `CHROME` to choose the binary. On macOS with
+- Chrome or Chromium, only for `make og-cards` (the per-page social
+  cards uploaded to cloudcdn.pro) and `make screenshot`. Set `CHROME` to choose the binary. On macOS with
   the display asleep, full Chrome can hang in headless mode; a
   `chrome-headless-shell` binary does not.
 
@@ -93,7 +94,7 @@ or with `cargo install ssg --locked`.
 ## Quick Start
 
 ```bash
-make build   # build into docs/ and run every check
+make build   # build into public/ and run every check
 make serve   # build, then serve on http://127.0.0.1:8000
 ```
 
@@ -138,13 +139,13 @@ each README's Capabilities at a glance says what works today.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Build | ssg compiles `_posts/` with `_layouts/` into `docs/` | Stable |
+| Build | ssg compiles `_posts/` with `_layouts/` into `public/` | Stable |
 | Colour | `scripts/contrast.py` holds every text pair to 7:1 and every UI pair to 3:1, in light and both dark blocks, including any rule that sets both `color` and `background` | Enforced in CI |
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
-| Deploy | GitHub Actions builds and deploys to GitHub Pages; nothing built is committed | Stable |
+| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets: a preview Worker on workers.dev from `feat/**` pushes, the `jspassgen` Worker on `jspassgen.com/*` from `main`; nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
 | Structured data | WebSite, SoftwareApplication, Person, WebPage | Stable |
-| Social images | One 1200x630 Open Graph image per page, rendered at build time by `scripts/og_images.py` | Enforced in CI |
+| Images | Logo, favicon and Open Graph images served from cloudcdn.pro, none from this origin; `make og-cards` renders each page's 1200x630 card for upload | Enforced in CI |
 
 ---
 
@@ -205,15 +206,19 @@ when it disagrees with this site, it wins.
 ## Development
 
 ```bash
-make build       # contrast, ssg build, anchors, post-build checks, og images, ssg audit
+make build       # contrast, ssg build, anchors, post-build checks, og images, prune, ssg audit, SEO checks
 make serve       # build and serve locally
+make og-cards    # render each page's social card into _build/og/ for cloudcdn.pro
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
 ```
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull
-request into `main`. `.github/workflows/pages.yml` runs it on every push to
-`main` and deploys `docs/` to GitHub Pages. `.github/workflows/release.yml`
+request into `main`. `.github/workflows/deploy-cloudflare.yml` validates
+`wrangler.jsonc` with a dry run on pull requests, deploys `public/` to the
+`jspassgen-preview` Worker on workers.dev from `feat/**` pushes, and to
+the `jspassgen` Worker on the `jspassgen.com/*` route from `main`.
+`worker/notFound.js` answers `/404` with a 404 status. `.github/workflows/release.yml`
 runs on a pushed `v<version>` tag: `scripts/check-release-tag.sh` checks
 that the tag is signed, annotated with `jspassgen.com v<version>`,
 matches `VERSION` and points at the built commit; the workflow then runs
@@ -225,7 +230,7 @@ with a tarball of the built site and its SHA-256.
 ## Security
 
 Every page carries a strict Content Security Policy: scripts, styles and
-images from this origin only, and form submissions to this origin only.
+images from cloudcdn.pro, and form submissions to this origin only.
 Every local script and stylesheet carries a Subresource Integrity hash,
 which the build verifies against the file. CI installs ssg from its
 release and checks the archive against a pinned SHA-256.

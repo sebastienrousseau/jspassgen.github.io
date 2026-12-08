@@ -5,7 +5,7 @@
 # 1. check: scripts/check-release-tag.sh checks that the tag is an
 #    annotated, signed tag on the checked-out commit, whose message is
 #    `jspassgen.com v<version>` and whose version matches VERSION; then
-#    `make build` (every site check), a tarball of docs/ and SHA256SUMS
+#    `make build` (every site check), a tarball of public/ and SHA256SUMS
 #    over it.
 # 2. github-release: a draft GitHub release titled `jspassgen.com
 #    <version>` with the tarball and SHA256SUMS attached, and notes with
@@ -14,7 +14,8 @@
 #    The release also carries the SLSA build provenance of its files,
 #    signed through Sigstore (<project>-<version>.intoto.jsonl).
 #
-# The site itself is deployed by pages.yml from main, not from a tag.
+# The site itself is deployed by deploy-cloudflare.yml from main, not
+# from a tag.
 # CI cannot verify the tag's signature (it has no maintainer keys); it
 # checks that the tag carries one. Verify it locally with
 # `git verify-tag v<version>` before pushing the tag.
@@ -75,7 +76,7 @@ jobs:
         run: make build
 
       # Sorted names, fixed owner and the commit time as mtime, so the
-      # archive depends only on the files in docs/.
+      # archive depends only on the files in public/.
       - name: Archive and checksum
         env:
           VERSION: ${{ steps.tag.outputs.version }}
@@ -83,7 +84,7 @@ jobs:
           mkdir -p release
           archive="${PROJECT}-${VERSION}-site.tar.gz"
           tar --sort=name --owner=0 --group=0 --numeric-owner \
-            --mtime="@$(git log -1 --format=%ct)" -cf - -C docs . |
+            --mtime="@$(git log -1 --format=%ct)" -cf - -C public . |
             gzip -n > "release/${archive}"
           (cd release && sha256sum "$archive" > SHA256SUMS && cat SHA256SUMS)
 

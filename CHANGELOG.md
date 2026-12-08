@@ -8,6 +8,29 @@ All notable changes to jspassgen.com are documented here.
 
 ### Changed
 
+- jspassgen.com is served from Cloudflare Workers static assets
+  (WEBSITE-STANDARD section 1): `wrangler.jsonc` deploys `public/` as
+  `jspassgen-preview` on workers.dev from `feat/**` pushes and as
+  `jspassgen` on the `jspassgen.com/*` route from `main`
+  (`deploy-cloudflare.yml`, a dry run on pull requests). A missing path
+  answers with the site's 404 page and status 404, `/404` included
+  (`worker/notFound.js`).
+- The build writes `public/` instead of `docs/`, so `docs/` can hold the
+  website runbook. `scripts/prune-output.py` drops the nested sitemap
+  and feed copies, the news sitemap, ssg's build caches, `/404/` and the
+  local images; the build no longer writes `CNAME`.
+- The logo, favicon and Open Graph images come from cloudcdn.pro; the
+  layout's CSP meta tag allows that host for images. Every page uses the
+  jspassgen card there until its own card is uploaded; `make og-cards`
+  renders the cards for upload, so `make build` no longer needs Chrome.
+- No `/.well-known/ai-plugin.json` or `mcp.json`: they named an OpenAPI
+  file, an MCP endpoint and a mailbox the site does not have.
+- The home page and the FAQ link the reference documentation at
+  docs.jspassgen.com; doc.jspassgen.com only redirects there. The
+  footer link comes from the theme and changes with it.
+- mise.toml pins ssg 0.0.77, the release CI installs.
+- The build scripts pass ruff check and ruff format, and every function
+  is within the complexity ceilings (post-build.py was split up).
 - The layouts now come from the jspassgen-site theme in
   ssg-themes.github.io. CI checks the theme out at a pinned commit and
   fails when `_layouts/` differ; `make theme-sync` copies a theme
