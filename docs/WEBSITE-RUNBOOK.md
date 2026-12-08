@@ -147,8 +147,12 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   `/about/`, `/logo.svg`, `/images/screenshot.png`, `/CNAME`,
   `/.ssg-plugin-cache.json`, `ai-plugin.json` and `mcp.json` 404, no
   development host, logo and Open Graph image from cloudcdn.pro, CSP
-  from `_headers`. Pending: merge (gh unavailable on 2026-12-08; the
-  owner's finish script merges it).
+  from `_headers`. The owner merged PR #10 on 2026-12-08 (squash
+  06a18e8), and `main` deployed the `jspassgen` Worker (Deploy
+  Cloudflare run 48137770514, success). The 0.0.25 iteration continues
+  in PR #11 (feat/v0.0.25), which moves the site's facts to jspassgen
+  0.0.25. Pending: merge of PR #11, after every suite member ships
+  0.0.25.
 
 ## 7. Verification (live domain, after deploy)
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending.
@@ -157,3 +161,6 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
 - 2026-12-08: migration to Workers static assets prepared on
   feat/v0.0.25; zone checks above read with curl and dig; the jspassgen
   Worker names checked against the library's `wrangler.jsonc`.
+- 2026-12-08: PR #10 merged (06a18e8). `curl https://jspassgen.com/`
+  answers 200 from Cloudflare, still naming jspassgen 0.0.24; PR #11
+  moves the facts to 0.0.25.
