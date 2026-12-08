@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/jspassgen.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/jspassgen.github.io/pages.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/jspassgen.github.io/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/jspassgen.github.io/deploy-cloudflare.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://jspassgen.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fjspassgen.com&style=for-the-badge&up_color=fc8d62&label=jspassgen.com" alt="Website: jspassgen.com" height="28" /></a>
   <a href="https://jspassgen.com/documentation/"><img src="https://img.shields.io/badge/docs-jspassgen.com-66c2a5?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/jspassgen.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/jspassgen.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>

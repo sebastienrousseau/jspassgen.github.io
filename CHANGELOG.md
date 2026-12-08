@@ -8,6 +8,10 @@ All notable changes to jspassgen.com are documented here.
 
 ### Changed
 
+- GitHub Pages no longer deploys: `pages.yml` is removed and `main`
+  deploys only the `jspassgen` Worker. The last Pages deployment stays
+  as the fallback until jspassgen.com is verified on the Worker; the
+  Pages site is then deleted.
 - jspassgen.com is served from Cloudflare Workers static assets
   (WEBSITE-STANDARD section 1): `wrangler.jsonc` deploys `public/` as
   `jspassgen-preview` on workers.dev from `feat/**` pushes and as
