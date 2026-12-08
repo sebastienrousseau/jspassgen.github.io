@@ -51,6 +51,9 @@ All notable changes to jspassgen.com are documented here.
 
 ### Added
 
+- `docs/WEBSITE-RUNBOOK.md`: part 2 of WEBSITE-STANDARD, filled in for
+  jspassgen.com with the evidence read on 2026-12-08. Zone items wait
+  for the owner's zone script.
 - `scripts/check-seo.py` runs in `make build` and fails on non-canonical
   internal links, sitemap entries, hreflang or og:url, and
   development-host URLs.
