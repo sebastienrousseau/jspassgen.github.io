@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Give every built page its own Open Graph image.
+"""Point every built page's Open Graph image at cloudcdn.pro.
 
-For each page in the output it renders a 1200x630 card (the page title
-and description on the jspassgen palette, with the logo) through headless
-Chrome into og/<slug>.png, then points the page's og:image and
-twitter:image at that file. Run after post-build.py. The build fails if
-Chrome is missing or any page is left without its image, so CI enforces
-it. Set CHROME to choose the binary.
+Every image the site shows is served from cloudcdn.pro, so the cards are
+not published with the site. A page whose own card is on cloudcdn.pro
+(its slug is in ON_CDN) points og:image and twitter:image at
+jspassgen/v1/og/<slug>.png; every other page uses the home card. Run
+after post-build.py; the build fails if any page is left without its
+image.
+
+`og_images.py --render <dir>` (make og-cards) renders each page's own
+1200x630 card (the page title and description on the jspassgen palette,
+with the logo) through headless Chrome into <dir>/<slug>.png, for upload
+to cloudcdn.pro. Set CHROME to choose the binary.
 """
 
 from __future__ import annotations
@@ -19,14 +24,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 CONFIG = tomllib.loads(Path("ssg.toml").read_text(encoding="utf-8"))
 BASE = CONFIG["base_url"].rstrip("/")
 OUT = Path(CONFIG["output_dir"])
 LOGO = Path("static/logo.svg").read_text(encoding="utf-8")
+CDN_OG = "https://cloudcdn.pro/jspassgen/v1/og"
+# Cards uploaded to cloudcdn.pro; add a slug once its card is there.
+ON_CDN = {"home"}
 WIDTH, HEIGHT = 1200, 630
 SKIP = {"404", "offline", "thanks"}
 CHROME_CANDIDATES = (
@@ -129,23 +136,44 @@ def point_meta(page_html: str, url: str) -> str:
     return page_html
 
 
-def main() -> int:
-    chrome = find_chrome()
-    target_dir = OUT / "og"
-    target_dir.mkdir(exist_ok=True)
+def card_url(slug: str) -> str:
+    return f"{CDN_OG}/{slug if slug in ON_CDN else 'home'}.png"
+
+
+def point_pages() -> int:
+    # Every page, the 404 page and its root 404.html copy included: none
+    # may keep the layout's default image on this site's own origin.
     done = 0
-    with tempfile.TemporaryDirectory() as tmp:
-        for page in pages():
-            slug = slug_for(page)
-            page_html = page.read_text(encoding="utf-8")
-            render(chrome, card_html(page_html), target_dir / f"{slug}.png", Path(tmp))
-            page.write_text(
-                point_meta(page_html, f"{BASE}/og/{slug}.png"), encoding="utf-8"
-            )
-            done += 1
-    print(f"og_images: {done} pages, one 1200x630 image each in {target_dir}")
+    for page in (*sorted(OUT.rglob("index.html")), OUT / "404.html"):
+        page_html = page.read_text(encoding="utf-8")
+        page.write_text(
+            point_meta(page_html, card_url(slug_for(page))), encoding="utf-8"
+        )
+        done += 1
+    print(f"og_images: {done} pages point at their card on cloudcdn.pro")
     return 0
 
 
+def render_cards(target_dir: Path) -> int:
+    chrome = find_chrome()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    done = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for page in pages():
+            card = card_html(page.read_text(encoding="utf-8"))
+            render(chrome, card, target_dir / f"{slug_for(page)}.png", Path(tmp))
+            done += 1
+    print(f"og_images: {done} cards, 1200x630 each, in {target_dir}")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) == 3 and argv[1] == "--render":
+        return render_cards(Path(argv[2]))
+    if len(argv) != 1:
+        sys.exit("usage: og_images.py [--render <dir>]")
+    return point_pages()
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

@@ -10,8 +10,19 @@ the npm registry.
 
 ## Rules
 
-- Content lives in `_posts/`, layouts in `_layouts/`. `docs/` is build
-  output: never edit or commit it.
+- Content lives in `_posts/`, layouts in `_layouts/`. `public/` is build
+  output: never edit or commit it. `docs/` holds the website runbook
+  (`docs/WEBSITE-RUNBOOK.md`, from `~/Code/WEBSITE-STANDARD.md`).
+- The site is served by Cloudflare Workers static assets
+  (`wrangler.jsonc`, `.github/workflows/deploy-cloudflare.yml`), not
+  GitHub Pages. Every image (logo, favicon, Open Graph cards) comes from
+  cloudcdn.pro; the build publishes none.
+- `_layouts/` is a copy of `themes/keystone` in
+  [ssg-themes.github.io](https://github.com/sebastienrousseau/ssg-themes.github.io).
+  Change a layout there first, then run `make theme-sync
+  THEME_DIR=<checkout>/themes/keystone` here and bump `THEME_SHA`
+  in `.github/workflows/quality-gate.yml` in the same pull request; CI
+  fails when the two differ.
 - Facts about jspassgen come from its source, README, CHANGELOG and
   SECURITY.md (default branch `main`), or from the npm registry. Leave
   out anything you cannot check.
@@ -28,7 +39,8 @@ make build
 
 It runs the contrast check, `ssg build`, heading anchors, post-build checks
 (canonical URLs, sitemap, fragments, SRI, ssg's quality gate at 10/10),
-the social images and `ssg audit`. CI runs the same target.
+the social image links, the output pruning, `ssg audit` and the SEO URL
+checks. CI runs the same target.
 
 ## Leave alone
 

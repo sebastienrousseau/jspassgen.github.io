@@ -6,8 +6,80 @@ All notable changes to jspassgen.com are documented here.
 
 ## [0.0.25] - Unreleased
 
+### Changed
+
+- The layouts come from the renamed, brand-free `keystone` theme
+  (formerly `jspassgen-site`) in ssg-themes.github.io. The product
+  copy the old layouts printed now lives in each page's front matter,
+  so the pages render as before.
+- GitHub Pages no longer deploys: `pages.yml` is removed and `main`
+  deploys only the `jspassgen` Worker. The last Pages deployment stays
+  as the fallback until jspassgen.com is verified on the Worker; the
+  Pages site is then deleted.
+- jspassgen.com is served from Cloudflare Workers static assets
+  (WEBSITE-STANDARD section 1): `wrangler.jsonc` deploys `public/` as
+  `jspassgen-preview` on workers.dev from `feat/**` pushes and as
+  `jspassgen` on the `jspassgen.com/*` route from `main`
+  (`deploy-cloudflare.yml`, a dry run on pull requests). A missing path
+  answers with the site's 404 page and status 404, `/404` included
+  (`worker/notFound.js`).
+- The build writes `public/` instead of `docs/`, so `docs/` can hold the
+  website runbook. `scripts/prune-output.py` drops the nested sitemap
+  and feed copies, the news sitemap, ssg's build caches, `/404/` and the
+  local images; the build no longer writes `CNAME`.
+- The logo, favicon and Open Graph images come from cloudcdn.pro; the
+  layout's CSP meta tag allows that host for images. Every page uses the
+  jspassgen card there until its own card is uploaded; `make og-cards`
+  renders the cards for upload, so `make build` no longer needs Chrome.
+- No `/.well-known/ai-plugin.json` or `mcp.json`: they named an OpenAPI
+  file, an MCP endpoint and a mailbox the site does not have.
+- The home page and the FAQ link the reference documentation at
+  docs.jspassgen.com; doc.jspassgen.com only redirects there. The
+  footer link comes from the theme and changes with it.
+- mise.toml pins ssg 0.0.77, the release CI installs.
+- The build scripts pass ruff check and ruff format, and every function
+  is within the complexity ceilings (post-build.py was split up).
+- The layouts now come from the jspassgen-site theme in
+  ssg-themes.github.io. CI checks the theme out at a pinned commit and
+  fails when `_layouts/` differ; `make theme-sync` copies a theme
+  change in.
+- Built with ssg 0.0.77, the latest release, up from 0.0.76. All three
+  workflows pin the 0.0.77 archive by SHA-256.
+- Wide-gamut screens get Display P3 accent and focus colours at
+  unchanged luminance. Contrast ratios are unchanged.
+- The light/dark control is the 44px round button every ssg-themes
+  theme uses, and the top-bar links are at least 44px wide (WCAG 2.5.5).
+- Comments in highlighted code blocks use the theme's muted ink, 7.7:1
+  in light and 8.3:1 in dark; the generator's own comment colour was
+  6.9:1 and 6.5:1 on this surface (WCAG 1.4.6).
+- Brackets in highlighted code no longer take the page sections'
+  vertical padding; their boxes covered nearby tokens, which axe could
+  not then measure on the documentation page.
+- `VERSION` reads 0.0.25.
+
+### Added
+
+- `docs/WEBSITE-RUNBOOK.md`: part 2 of WEBSITE-STANDARD, filled in for
+  jspassgen.com with the evidence read on 2026-12-08. Zone items wait
+  for the owner's zone script.
+- `scripts/check-seo.py` runs in `make build` and fails on non-canonical
+  internal links, sitemap entries, hreflang or og:url, and
+  development-host URLs.
+
 ### Fixed
 
+- Every page title is 60 characters or fewer and every description 110
+  to 160 (WEBSITE-STANDARD section 4); five titles and ten descriptions
+  were out of range.
+- The terms page links the MIT licence at its current opensource.org
+  URL, not one that redirects.
+- The privacy page and "Made with SSG" say the site is served by
+  Cloudflare, and that its images come from cloudcdn.pro.
+- `/security.txt` was an empty file; it is now the same file as
+  `/.well-known/security.txt`. Its `Expires` is under a year ahead
+  (2027-11-30), and the first `Contact` is the jspassgen private
+  vulnerability report form, which the package's security policy
+  lists first.
 - The release notes' checksums list `SHA256SUMS` itself, so every
   asset attached to a release has its SHA-256 in the notes. The 0.0.23
   and 0.0.24 notes omitted it; the 0.0.24 notes were corrected.
