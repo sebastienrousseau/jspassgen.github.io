@@ -1,8 +1,8 @@
 ---
 name: "jspassgen"
 short_name: "jspassgen"
-title: "Features: password types, presets, entropy estimates and honeywords | jspassgen"
-description: "What jspassgen does: eight password types, six presets, an entropy estimate for every result, honeyword decoy sets, bulk output as JSON, CSV or YAML, and a dependency-free core."
+title: "Features: password types, presets, entropy | jspassgen"
+description: "What jspassgen does: eight password types, six presets, an entropy estimate per result, honeyword sets, JSON, CSV or YAML output and a dependency-free core."
 keywords: "jspassgen features, password types, EFF diceware, honeywords, entropy, presets, json csv yaml"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Terms of use | jspassgen"
-description: "The terms for using jspassgen.com and the licences that apply to jspassgen and to this website's source."
+description: "The terms for using jspassgen.com, and the licences that apply to the jspassgen package and to the source of this website."
 keywords: "jspassgen terms, jspassgen licence"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

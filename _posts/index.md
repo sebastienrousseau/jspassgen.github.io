@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "jspassgen: password and passphrase generator for Node.js"
-description: "jspassgen generates passwords and passphrases from the platform's cryptographic random source, as a command-line tool and a Node.js library, with eight generation types and an entropy estimate for each result."
+description: "jspassgen generates passwords and passphrases from the platform's cryptographic random source, as a CLI and a Node.js library, with an entropy estimate."
 keywords: "jspassgen, password generator, passphrase generator, diceware, EFF word list, honeywords, Node.js, npm, CLI"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

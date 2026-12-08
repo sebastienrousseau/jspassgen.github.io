@@ -1,7 +1,7 @@
 ---
 name: "jspassgen"
 short_name: "jspassgen"
-title: "Migrating from the jspassgen package to @sebastienrousseau/jspassgen | jspassgen"
+title: "Migrating to @sebastienrousseau/jspassgen | jspassgen"
 description: "jspassgen moved to the scoped npm name @sebastienrousseau/jspassgen in version 0.0.20. How to switch the command, the dependency and the imports."
 keywords: "jspassgen migration, @sebastienrousseau/jspassgen, jspassgen deprecated, npm package rename"
 author: "Sebastien Rousseau"

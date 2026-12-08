@@ -1,7 +1,7 @@
 ---
 name: "jspassgen"
 short_name: "jspassgen"
-title: "Security: random source, scope and vulnerability reporting | jspassgen"
+title: "Security: randomness, scope and reporting | jspassgen"
 description: "How jspassgen draws randomness, what it does and does not protect against, how to store what it generates, and how to report a vulnerability."
 keywords: "jspassgen security, csprng, crypto.randomBytes, rejection sampling, report vulnerability"
 author: "Sebastien Rousseau"

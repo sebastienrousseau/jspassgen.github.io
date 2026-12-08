@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Frequently asked questions about jspassgen | jspassgen"
-description: "Answers about jspassgen: what it is, the package name, Node.js versions, how random the passwords are, entropy, quantum resistance, honeywords, the browser and the licence."
+description: "Answers about jspassgen: the package name, Node.js versions, how random the passwords are, entropy, quantum resistance, honeywords and the licence."
 keywords: "jspassgen faq, is jspassgen secure, jspassgen node version, jspassgen quantum resistant"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

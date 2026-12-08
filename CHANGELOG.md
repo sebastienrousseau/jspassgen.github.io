@@ -57,6 +57,11 @@ All notable changes to jspassgen.com are documented here.
 
 ### Fixed
 
+- Every page title is 60 characters or fewer and every description 110
+  to 160 (WEBSITE-STANDARD section 4); five titles and ten descriptions
+  were out of range.
+- The privacy page and "Made with SSG" say the site is served by
+  Cloudflare, and that its images come from cloudcdn.pro.
 - `/security.txt` was an empty file; it is now the same file as
   `/.well-known/security.txt`. Its `Expires` is under a year ahead
   (2027-11-30), and the first `Contact` is the jspassgen private

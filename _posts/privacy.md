@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Privacy: what jspassgen.com collects | jspassgen"
-description: "What happens to your data on jspassgen.com: hosting on GitHub Pages and the theme preference stored in your browser. The site has no forms, cookies or analytics."
+description: "What happens to your data on jspassgen.com: hosting on Cloudflare and the theme preference stored in your browser. No forms, cookies or analytics."
 keywords: "jspassgen privacy, jspassgen.com privacy policy"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
@@ -23,9 +23,10 @@ analytics and has no forms.
 
 ## Who hosts it?
 
-The site is served by GitHub Pages, which processes the technical data any
-web request carries, such as your IP address, under GitHub's own privacy
-policy.
+The site is served by Cloudflare, which processes the technical data any
+web request carries, such as your IP address, under Cloudflare's own
+privacy policy. Its images (the logo and the social cards) come from
+cloudcdn.pro, which Cloudflare also serves.
 
 ## Does jspassgen send data anywhere?
 

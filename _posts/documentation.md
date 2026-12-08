@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "CLI and API reference | jspassgen"
-description: "Reference for jspassgen: every command-line option and preset, the default export, the core service, the package entry points and the Node.js and Web Crypto adapters."
+description: "Reference for jspassgen: every command-line option and preset, the default export, the core service, the entry points and the Node.js and Web Crypto adapters."
 keywords: "jspassgen reference, jspassgen cli options, jspassgen api, createService, NodeCryptoRandom"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

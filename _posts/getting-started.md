@@ -1,7 +1,7 @@
 ---
 name: "jspassgen"
 short_name: "jspassgen"
-title: "Getting started with jspassgen: install and generate a first password | jspassgen"
+title: "Getting started: install, first password | jspassgen"
 description: "Install jspassgen with npm or run it with npx, generate a password and a passphrase, use presets and bulk output, and call it from Node.js code."
 keywords: "jspassgen getting started, npx jspassgen, npm install jspassgen, password generator node"
 author: "Sebastien Rousseau"

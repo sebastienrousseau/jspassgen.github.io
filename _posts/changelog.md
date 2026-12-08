@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Changelog: recent jspassgen releases | jspassgen"
-description: "What changed in recent jspassgen releases, from the jspassgen repository's CHANGELOG: the 0.0.24 build provenance, the 0.0.23 CodeQL and documentation fixes, the clipboard clear and in-memory web history fixes, the web word-list fix, the conformance kit, the move to @sebastienrousseau/jspassgen and the exports map."
+description: "What changed in recent jspassgen releases, from the repository's CHANGELOG: build provenance, CodeQL and documentation fixes, and the scoped npm name."
 keywords: "jspassgen changelog, jspassgen release notes, jspassgen 0.0.24"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

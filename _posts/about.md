@@ -1,8 +1,8 @@
 ---
 name: "jspassgen"
 short_name: "jspassgen"
-title: "About jspassgen and its author, Sebastien Rousseau | jspassgen"
-description: "Who builds jspassgen, and the facts about the project: its npm package, licence, Node.js requirement, latest release, versioning and where its source and security policy live."
+title: "About jspassgen and its author | jspassgen"
+description: "Who builds jspassgen, and the facts about it: npm package, licence, Node.js requirement, latest release, versioning, source and security policy."
 keywords: "jspassgen author, sebastien rousseau, jspassgen licence, jspassgen versions"
 author: "Sebastien Rousseau"
 date: "2026-10-26"

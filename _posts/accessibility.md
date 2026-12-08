@@ -2,7 +2,7 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Accessibility statement | jspassgen"
-description: "How jspassgen.com is built to be accessible, how it is checked on every build, and how to report a barrier."
+description: "How jspassgen.com is built to be accessible, how every build checks it, and how to report a barrier you meet on the site."
 keywords: "jspassgen accessibility, accessibility statement"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
