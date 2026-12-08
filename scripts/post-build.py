@@ -6,9 +6,8 @@
   URL (the layout's shared head cannot know it; ssg sets the canonical).
 - Replaces the dev-server origin ssg leaves in some links with base_url.
 - Points the logo and favicon at cloudcdn.pro, where every image the
-  site shows is served from (the theme links /logo.svg), and adds
-  cloudcdn.pro to the img-src of the layout's same-origin CSP meta tag,
-  which would otherwise block those images.
+  site shows is served from (the theme links /logo.svg); the theme's
+  CSP meta tag allows cloudcdn.pro in img-src.
 - Writes one sitemap.xml for the whole site, dated by the last commit,
   so a rebuild of the same commit produces the same file.
 - Writes llms.txt, and copies robots.txt, .well-known/ (and its
@@ -36,7 +35,6 @@ OUT = Path(CONFIG["output_dir"])
 SKIP_IN_SITEMAP = {"404", "offline", "thanks"}
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"\s*/?>')
 LOGO = "https://cloudcdn.pro/jspassgen/v1/logos/jspassgen.svg"
-IMG_SRC = re.compile(r"img-src 'self' data:(?=\s*;)")
 
 
 def last_commit_date() -> str:
@@ -70,7 +68,6 @@ def fix_page(page: Path) -> str | None:
     for dev in ("http://127.0.0.1:8000", "http://localhost:8000"):
         text = text.replace(dev, BASE)
     text = text.replace('="/logo.svg"', f'="{LOGO}"')
-    text = IMG_SRC.sub("img-src 'self' data: https://cloudcdn.pro", text)
     m = CANONICAL.search(text)
     url = m.group(1) if m else None
     if url:
