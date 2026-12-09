@@ -44,5 +44,6 @@ checks. CI runs the same target.
 
 ## Leave alone
 
-`LICENSE-*`, `LICENSES/` and the theme files that `LICENSES/README.md`
-lists as Prism's.
+`LICENSE-*`, `LICENSES/` (SPDX licence texts only, added with
+`reuse download`), the Prism notice in `THIRD-PARTY.md` and the theme
+files it lists as Prism's.

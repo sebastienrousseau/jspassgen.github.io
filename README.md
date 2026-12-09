@@ -261,7 +261,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [Agent rules](AGENTS.md)
-- [Third-party licences](LICENSES/README.md): the Prism theme files in
+- [Third-party licences](THIRD-PARTY.md): the Prism theme files in
   `_layouts/` are MIT-licensed.
 
 ---

@@ -14,6 +14,11 @@ All notable changes to jspassgen.com are documented here.
   does; the screenshot is published under a versioned name
   (`site-screenshot-0.0.26.png`), since cloudcdn.pro caches its files
   as immutable.
+- The third-party licence notes move from `LICENSES/README.md` to
+  `THIRD-PARTY.md`, which also keeps the Prism theme's MIT notice word
+  for word (formerly `LICENSES/PRISM-THEME-MIT.txt`): REUSE reads every
+  file in `LICENSES/` as a licence text named by its SPDX identifier,
+  and rejected both.
 
 ### Added
 
@@ -26,6 +31,17 @@ All notable changes to jspassgen.com are documented here.
   requires, and the rule that a new page, layout feature or build script
   lands with the check that covers it. The README's Development section
   links it.
+- REUSE compliance (REUSE Specification 3.3, reuse 6.3.0): every file
+  carries copyright and licence information. Scripts, workflows and
+  documents carry an SPDX header (the script, workflow and README that
+  lacked one gain it). `REUSE.toml` adds Sebastien Rousseau's copyright
+  to every file and the licence of the files that must stay as they
+  are: Apache-2.0 OR MIT for the layouts, pages, static, data and
+  configuration files, MIT for the files `THIRD-PARTY.md` lists as the
+  Prism theme's. It sets no catch-all licence, so a new file without a
+  header or an entry fails the lint. `LICENSES/` holds
+  `Apache-2.0.txt` and `MIT.txt`, from `reuse download`. No layout,
+  page or static file changes, so the built site is the same.
 
 ### Security
 
