@@ -15,6 +15,12 @@ All notable changes to jspassgen.com are documented here.
   (`site-screenshot-0.0.26.png`), since cloudcdn.pro caches its files
   as immutable.
 
+### Security
+
+- The quality gate's first checkout no longer leaves the job's token in
+  `.git/config` (`persist-credentials: false`, as every other checkout
+  here already does); zizmor 1.33.1 reports no findings.
+
 ### Removed
 
 - The GitHub Pages site, kept as a fallback until the first release on
