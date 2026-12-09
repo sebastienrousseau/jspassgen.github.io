@@ -4,7 +4,7 @@
 
 All notable changes to jspassgen.com are documented here.
 
-## [0.0.26] - Unreleased
+## [0.0.26] - 2026-12-10
 
 ### Changed
 
