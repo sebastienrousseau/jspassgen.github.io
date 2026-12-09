@@ -15,6 +15,15 @@ All notable changes to jspassgen.com are documented here.
   (`site-screenshot-0.0.26.png`), since cloudcdn.pro caches its files
   as immutable.
 
+### Added
+
+- `CONTRIBUTING.md`: the pull request flow (the `feat/v<next>` release
+  branch, Conventional Commits, signed and signed-off commits, a
+  CHANGELOG line), the `make build` gate and what the `main` ruleset
+  requires, and the rule that a new page, layout feature or build script
+  lands with the check that covers it. The README's Development section
+  links it.
+
 ### Security
 
 - The quality gate's first checkout no longer leaves the job's token in

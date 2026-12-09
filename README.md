@@ -220,6 +220,8 @@ never replaced: after `make screenshot`, publish the new
 `clients/jspassgen/v1/images/site-screenshot-<version>.png` and point
 the README at that name.
 
+[CONTRIBUTING.md](CONTRIBUTING.md) gives the pull request flow and the
+rule that a new page, layout feature or script lands with its check.
 `.github/workflows/quality-gate.yml` runs `make build` on every pull
 request into `main`. `.github/workflows/deploy-cloudflare.yml` validates
 `wrangler.jsonc` with a dry run on pull requests, deploys `public/` to the
