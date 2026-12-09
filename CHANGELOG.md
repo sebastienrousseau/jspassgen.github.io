@@ -9,6 +9,11 @@ All notable changes to jspassgen.com are documented here.
 ### Changed
 
 - `VERSION` reads 0.0.26.
+- The README's logo and home page screenshot load from cloudcdn.pro
+  instead of raw.githubusercontent.com, as every image on the site
+  does; the screenshot is published under a versioned name
+  (`site-screenshot-0.0.26.png`), since cloudcdn.pro caches its files
+  as immutable.
 
 ### Removed
 

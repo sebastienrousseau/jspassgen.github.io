@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/jspassgen/main/.github/assets/logo.svg" alt="jspassgen logo" width="128" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/logos/jspassgen.svg" alt="jspassgen logo" width="128" />
 </p>
 
 <h1 align="center">jspassgen.com</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/jspassgen.github.io/main/static/images/screenshot.png" alt="The jspassgen.com home page: the jspassgen masthead, the headline Strong passwords and passphrases from your terminal or your code, and cards for the quantum preset at 258 bits, the memorable preset of four EFF words and a honeyword set" width="100%" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/images/site-screenshot-0.0.26.png" alt="The jspassgen.com home page: the jspassgen masthead, the headline Strong passwords and passphrases from your terminal or your code, and cards for the quantum preset at 258 bits, the memorable preset of four EFF words and a honeyword set" width="100%" />
 </p>
 
 ---
@@ -212,6 +212,13 @@ make og-cards    # render each page's social card into _build/og/ for cloudcdn.p
 make screenshot  # render static/images/screenshot.png from the build
 make clean       # remove build output
 ```
+
+Images in this README come from cloudcdn.pro, like every image on the
+site. A published file there is cached as immutable for a year and is
+never replaced: after `make screenshot`, publish the new
+`static/images/screenshot.png` to cloudcdn.pro as
+`clients/jspassgen/v1/images/site-screenshot-<version>.png` and point
+the README at that name.
 
 `.github/workflows/quality-gate.yml` runs `make build` on every pull
 request into `main`. `.github/workflows/deploy-cloudflare.yml` validates
