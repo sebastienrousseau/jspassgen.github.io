@@ -4,6 +4,77 @@
 
 All notable changes to jspassgen.com are documented here.
 
+## [0.0.26] - 2026-12-10
+
+### Changed
+
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
+- `VERSION` reads 0.0.26.
+- Facts moved to jspassgen 0.0.26, released 10 December 2026: every
+  page's `app_version` (and so `softwareVersion` in the structured
+  data), the latest release on the about page, the home page's npm
+  line, the documentation lead, and a changelog page entry for 0.0.26
+  with the page's description and keywords. The documentation page
+  holds for 0.0.26 because the package's exports and command-line
+  options are unchanged since 0.0.25.
+- The home page's package figures are recounted from the jspassgen
+  repository at 0.0.26: 8 password types, 6 presets and 4 output
+  formats in `src/config.js`, and Node.js 22 from the `engines` field.
+  The figures are unchanged.
+- The README names 0.0.26 as the suite's fifth lockstep release.
+- The README's logo and home page screenshot load from cloudcdn.pro
+  instead of raw.githubusercontent.com, as every image on the site
+  does; the screenshot is published under a versioned name
+  (`site-screenshot-0.0.26.png`), since cloudcdn.pro caches its files
+  as immutable.
+- The third-party licence notes move from `LICENSES/README.md` to
+  `THIRD-PARTY.md`, which also keeps the Prism theme's MIT notice word
+  for word (formerly `LICENSES/PRISM-THEME-MIT.txt`): REUSE reads every
+  file in `LICENSES/` as a licence text named by its SPDX identifier,
+  and rejected both.
+
+### Added
+
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17858), which
+  reached the passing level on 2026-12-09.
+- `CONTRIBUTING.md`: the pull request flow (the `feat/v<next>` release
+  branch, Conventional Commits, signed and signed-off commits, a
+  CHANGELOG line), the `make build` gate and what the `main` ruleset
+  requires, and the rule that a new page, layout feature or build script
+  lands with the check that covers it. The README's Development section
+  links it.
+- REUSE compliance (REUSE Specification 3.3, reuse 6.3.0): every file
+  carries copyright and licence information. Scripts, workflows and
+  documents carry an SPDX header (the script, workflow and README that
+  lacked one gain it). `REUSE.toml` adds Sebastien Rousseau's copyright
+  to every file and the licence of the files that must stay as they
+  are: Apache-2.0 OR MIT for the layouts, pages, static, data and
+  configuration files, MIT for the files `THIRD-PARTY.md` lists as the
+  Prism theme's. It sets no catch-all licence, so a new file without a
+  header or an entry fails the lint. `LICENSES/` holds
+  `Apache-2.0.txt` and `MIT.txt`, from `reuse download`. No layout,
+  page or static file changes, so the built site is the same.
+- The quality gate's "Build and audit the site" job runs REUSE lint
+  (fsfe/reuse-action v6.0.0) before the build, so a file without
+  copyright or licence information fails the pull request. `make reuse`
+  runs the same lint locally, with reuse 6.3.0 from `mise.toml`.
+
+### Security
+
+- The quality gate's first checkout no longer leaves the job's token in
+  `.git/config` (`persist-credentials: false`, as every other checkout
+  here already does); zizmor 1.33.1 reports no findings.
+
+### Removed
+
+- The GitHub Pages site, kept as a fallback until the first release on
+  Cloudflare Workers, is deleted; jspassgen.com is served only by the
+  `jspassgen` Worker.
+
 ## [0.0.25] - 2026-12-08
 
 ### Changed

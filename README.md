@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/jspassgen/main/.github/assets/logo.svg" alt="jspassgen logo" width="128" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/logos/jspassgen.svg" alt="jspassgen logo" width="128" />
 </p>
 
 <h1 align="center">jspassgen.com</h1>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/jspassgen.github.io/main/static/images/screenshot.png" alt="The jspassgen.com home page: the jspassgen masthead, the headline Strong passwords and passphrases from your terminal or your code, and cards for the quantum preset at 258 bits, the memorable preset of four EFF words and a honeyword set" width="100%" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/images/site-screenshot-0.0.26.png" alt="The jspassgen.com home page: the jspassgen masthead, the headline Strong passwords and passphrases from your terminal or your code, and cards for the quantum preset at 258 bits, the memorable preset of four EFF words and a honeyword set" width="100%" />
 </p>
 
 ---
@@ -127,7 +127,7 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | **`jspassgen.com`** | The suite's website, [jspassgen.com](https://jspassgen.com), from this repository | Evaluating the suite |
 
-Every member ships at 0.0.25, the suite's fourth lockstep release: the
+Every member ships at 0.0.26, the suite's fifth lockstep release: the
 core, CLI, MCP and LSP servers on npm, the Python, Rust, Java and .NET
 SDKs on PyPI, crates.io, Maven Central and NuGet, and the C++ SDK and
 the site as GitHub releases. The table gives each member's purpose, and
@@ -210,11 +210,23 @@ make build       # contrast, ssg build, anchors, post-build checks, og images, p
 make serve       # build and serve locally
 make og-cards    # render each page's social card into _build/og/ for cloudcdn.pro
 make screenshot  # render static/images/screenshot.png from the build
+make reuse       # REUSE lint: copyright and licence information on every file
 make clean       # remove build output
 ```
 
-`.github/workflows/quality-gate.yml` runs `make build` on every pull
-request into `main`. `.github/workflows/deploy-cloudflare.yml` validates
+Images in this README come from cloudcdn.pro, like every image on the
+site. A published file there is cached as immutable for a year and is
+never replaced: after `make screenshot`, publish the new
+`static/images/screenshot.png` to cloudcdn.pro as
+`clients/jspassgen/v1/images/site-screenshot-<version>.png` and point
+the README at that name.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) gives the pull request flow and the
+rule that a new page, layout feature or script lands with its check.
+`.github/workflows/quality-gate.yml` runs REUSE lint and `make build` on
+every pull request into `main`; every file carries copyright and licence
+information, an SPDX header or an entry in `REUSE.toml`.
+`.github/workflows/deploy-cloudflare.yml` validates
 `wrangler.jsonc` with a dry run on pull requests, deploys `public/` to the
 `jspassgen-preview` Worker on workers.dev from `feat/**` pushes, and to
 the `jspassgen` Worker on the `jspassgen.com/*` route from `main`.
@@ -235,6 +247,9 @@ Every local script and stylesheet carries a Subresource Integrity hash,
 which the build verifies against the file. CI installs ssg from its
 release and checks the archive against a pinned SHA-256.
 
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17858).
+
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ---
@@ -249,7 +264,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
 - [Agent rules](AGENTS.md)
-- [Third-party licences](LICENSES/README.md): the Prism theme files in
+- [Third-party licences](THIRD-PARTY.md): the Prism theme files in
   `_layouts/` are MIT-licensed.
 
 ---
