@@ -22,7 +22,7 @@ app_os: "Node.js 22 or newer"
 app_language: "JavaScript"
 repo_url: "https://github.com/sebastienrousseau/jspassgen"
 download_url: "https://www.npmjs.com/package/@sebastienrousseau/jspassgen"
-app_version: "0.0.25"
+app_version: "0.0.26"
 app_license_url: "https://www.apache.org/licenses/LICENSE-2.0"
 app_license_url_alt: "https://opensource.org/licenses/MIT"
 author_type: "Person"
@@ -96,7 +96,7 @@ sebastienrousseau. The first commit was made in April 2022.
 | **Language** | JavaScript, ES modules, with TypeScript declarations |
 | **Runtime** | Node.js 22 or newer |
 | **Licence** | Apache-2.0 or MIT, at your option |
-| **Latest release** | [0.0.25](https://github.com/sebastienrousseau/jspassgen/releases/tag/v0.0.25), 7 December 2026 |
+| **Latest release** | [0.0.26](https://github.com/sebastienrousseau/jspassgen/releases/tag/v0.0.26), 10 December 2026 |
 | **Source** | [github.com/sebastienrousseau/jspassgen](https://github.com/sebastienrousseau/jspassgen) |
 | **Security policy** | [SECURITY.md](https://github.com/sebastienrousseau/jspassgen/security/policy) |
 | **Contact** | sebastienrousseau@users.noreply.github.com |

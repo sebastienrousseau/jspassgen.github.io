@@ -154,9 +154,10 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   0.0.25; the owner merged it on 2026-12-08 (5367b9f), `main` deployed
   the Worker (Deploy Cloudflare run 48171818802, success), and the
   signed tag v0.0.25 released jspassgen.com 0.0.25 (Release run
-  48174297965, success). Pending: the 0.0.26 iteration on
-  feat/v0.0.26; the site's facts stay at jspassgen 0.0.25 until the
-  core releases 0.0.26.
+  48174297965, success). The 0.0.26 iteration is in PR #12
+  (feat/v0.0.26), which moves the site's facts to jspassgen 0.0.26.
+  Pending: merge of PR #12 on 2026-12-10, after every other suite
+  member ships 0.0.26.
 
 ## 7. Verification (live domain, after deploy)
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending.

@@ -13,6 +13,18 @@ All notable changes to jspassgen.com are documented here.
   `.github/dependabot.yml`), the minimum release age applied to every
   dependency. Security updates are not delayed.
 - `VERSION` reads 0.0.26.
+- Facts moved to jspassgen 0.0.26, released 10 December 2026: every
+  page's `app_version` (and so `softwareVersion` in the structured
+  data), the latest release on the about page, the home page's npm
+  line, the documentation lead, and a changelog page entry for 0.0.26
+  with the page's description and keywords. The documentation page
+  holds for 0.0.26 because the package's exports and command-line
+  options are unchanged since 0.0.25.
+- The home page's package figures are recounted from the jspassgen
+  repository at 0.0.26: 8 password types, 6 presets and 4 output
+  formats in `src/config.js`, and Node.js 22 from the `engines` field.
+  The figures are unchanged.
+- The README names 0.0.26 as the suite's fifth lockstep release.
 - The README's logo and home page screenshot load from cloudcdn.pro
   instead of raw.githubusercontent.com, as every image on the site
   does; the screenshot is published under a versioned name
