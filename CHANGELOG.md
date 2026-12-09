@@ -17,6 +17,9 @@ All notable changes to jspassgen.com are documented here.
 
 ### Added
 
+- The README's Security section links the project's [OpenSSF Best
+  Practices entry](https://www.bestpractices.dev/projects/17858), which
+  reached the passing level on 2026-12-09.
 - `CONTRIBUTING.md`: the pull request flow (the `feat/v<next>` release
   branch, Conventional Commits, signed and signed-off commits, a
   CHANGELOG line), the `make build` gate and what the `main` ruleset

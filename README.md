@@ -244,6 +244,9 @@ Every local script and stylesheet carries a Subresource Integrity hash,
 which the build verifies against the file. CI installs ssg from its
 release and checks the archive against a pinned SHA-256.
 
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17858).
+
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ---
