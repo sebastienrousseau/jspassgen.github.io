@@ -210,6 +210,7 @@ make build       # contrast, ssg build, anchors, post-build checks, og images, p
 make serve       # build and serve locally
 make og-cards    # render each page's social card into _build/og/ for cloudcdn.pro
 make screenshot  # render static/images/screenshot.png from the build
+make reuse       # REUSE lint: copyright and licence information on every file
 make clean       # remove build output
 ```
 
@@ -222,8 +223,10 @@ the README at that name.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) gives the pull request flow and the
 rule that a new page, layout feature or script lands with its check.
-`.github/workflows/quality-gate.yml` runs `make build` on every pull
-request into `main`. `.github/workflows/deploy-cloudflare.yml` validates
+`.github/workflows/quality-gate.yml` runs REUSE lint and `make build` on
+every pull request into `main`; every file carries copyright and licence
+information, an SPDX header or an entry in `REUSE.toml`.
+`.github/workflows/deploy-cloudflare.yml` validates
 `wrangler.jsonc` with a dry run on pull requests, deploys `public/` to the
 `jspassgen-preview` Worker on workers.dev from `feat/**` pushes, and to
 the `jspassgen` Worker on the `jspassgen.com/*` route from `main`.

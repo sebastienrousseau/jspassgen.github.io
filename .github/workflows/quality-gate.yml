@@ -28,6 +28,14 @@ jobs:
         with:
           persist-credentials: false
 
+      # Fails when a file has no copyright or licence information (an
+      # SPDX header or REUSE.toml), or when LICENSES/ holds a text that
+      # is not named by an SPDX identifier. `make reuse` runs the same
+      # lint locally. It runs in this job, which the main ruleset
+      # requires, before the build writes public/.
+      - name: REUSE (SPDX on every file)
+        uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+
       - name: Install ssg
         run: |
           archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"

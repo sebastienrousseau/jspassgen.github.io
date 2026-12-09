@@ -30,6 +30,10 @@ the npm registry.
   holds text to 7:1 and UI to 3:1 in light and dark mode.
 - No em dashes. Copyright lines naming Sebastien Rousseau link the name
   to <https://sebastienrousseau.com/>.
+- Every file carries copyright and licence information: an SPDX header,
+  or an entry in `REUSE.toml` for a file that must stay as it is
+  (layouts, pages, static files, data). `make reuse` checks it, and the
+  quality gate runs the same lint before the build.
 
 ## The one command
 

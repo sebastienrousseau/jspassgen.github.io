@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# Machine-readable licensing, per the REUSE specification (reuse lint).
-# Scripts, workflows and documents carry an SPDX header that names their
-# licence; this file adds the copyright line to every file and gives the
-# licence of the files that carry no header. A new file needs a header
-# or an entry here, or reuse lint fails.
+# Machine-readable licensing, per the REUSE specification (`make reuse`;
+# the quality gate runs reuse lint). Scripts, workflows and documents
+# carry an SPDX header that names their licence; this file adds the
+# copyright line to every file and gives the licence of the files that
+# carry no header. A new file needs a header or an entry here, or reuse
+# lint fails.
 
 version = 1
 SPDX-PackageName = "jspassgen.com"

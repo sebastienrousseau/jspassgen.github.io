@@ -31,8 +31,12 @@ or the npm registry. [AGENTS.md](AGENTS.md) lists the rules in full.
 runs the contrast check, the ssg build and its quality gate, the
 heading anchors, the post-build checks (canonical URLs, sitemap,
 fragments, SRI), the social image links, `ssg audit` and the SEO
-checks. The `main` ruleset requires its job ("Build and audit the
-site") to pass, signed commits, and a review from a code owner
+checks. Before the build, the same job runs REUSE lint: every file
+needs copyright and licence information, an SPDX header or, for a file
+that must stay as it is (a layout, a page, an image, data), an entry in
+`REUSE.toml`. Run `make reuse` to check it locally. The `main` ruleset
+requires its job ("Build and audit the site") to pass, signed commits,
+and a review from a code owner
 ([.github/CODEOWNERS](.github/CODEOWNERS)). The maintainer is the only
 code owner today and merges release pull requests with the
 administrator bypass, after the checks pass.

@@ -42,6 +42,10 @@ All notable changes to jspassgen.com are documented here.
   header or an entry fails the lint. `LICENSES/` holds
   `Apache-2.0.txt` and `MIT.txt`, from `reuse download`. No layout,
   page or static file changes, so the built site is the same.
+- The quality gate's "Build and audit the site" job runs REUSE lint
+  (fsfe/reuse-action v6.0.0) before the build, so a file without
+  copyright or licence information fails the pull request. `make reuse`
+  runs the same lint locally, with reuse 6.3.0 from `mise.toml`.
 
 ### Security
 
