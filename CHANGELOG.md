@@ -8,6 +8,10 @@ All notable changes to jspassgen.com are documented here.
 
 ### Changed
 
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed.
 - `VERSION` reads 0.0.26.
 - The README's logo and home page screenshot load from cloudcdn.pro
   instead of raw.githubusercontent.com, as every image on the site
