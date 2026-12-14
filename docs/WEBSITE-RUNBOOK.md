@@ -31,12 +31,12 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   (2026-12-08: the `feat/v0.0.25` pushes deployed `jspassgen-preview`
   with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID; values never
   read. `gh secret list` could not run: gh was unavailable).
-- [ ] GitHub Pages kept as fallback until one release has shipped.
-  The Pages workflow is removed in 0.0.25, so main deploys only the
-  Worker; the last Pages deployment stays configured as the fallback
-  until the live domain is verified on the Worker, then the Pages site
-  is deleted (`gh api -X DELETE repos/sebastienrousseau/jspassgen.github.io/pages`,
-  in the owner's finish script). Pending.
+- [x] GitHub Pages deleted after the first Worker release (2026-12-08,
+  `gh api -X DELETE repos/sebastienrousseau/jspassgen.github.io/pages`,
+  at the owner's request). Before: Pages `built`, custom domain
+  jspassgen.com, never served it (the apex and www resolve to
+  Cloudflare). After: the Pages API answers 404, and `/`, `/about/`
+  and www answer from Cloudflare with `softwareVersion` 0.0.25.
 
 ## 2. Cloudflare zone
 - [ ] DNSSEC on, DS at registrar, AD returned. Pending: owner zone script
@@ -149,10 +149,15 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
   development host, logo and Open Graph image from cloudcdn.pro, CSP
   from `_headers`. The owner merged PR #10 on 2026-12-08 (squash
   06a18e8), and `main` deployed the `jspassgen` Worker (Deploy
-  Cloudflare run 48137770514, success). The 0.0.25 iteration continues
-  in PR #11 (feat/v0.0.25), which moves the site's facts to jspassgen
-  0.0.25. Pending: merge of PR #11, after every suite member ships
-  0.0.25.
+  Cloudflare run 48137770514, success). The 0.0.25 iteration continued
+  in PR #11 (feat/v0.0.25), which moved the site's facts to jspassgen
+  0.0.25; the owner merged it on 2026-12-08 (5367b9f), `main` deployed
+  the Worker (Deploy Cloudflare run 48171818802, success), and the
+  signed tag v0.0.25 released jspassgen.com 0.0.25 (Release run
+  48174297965, success). The 0.0.26 iteration is in PR #12
+  (feat/v0.0.26), which moves the site's facts to jspassgen 0.0.26.
+  Pending: merge of PR #12 on 2026-12-10, after every other suite
+  member ships 0.0.26.
 
 ## 7. Verification (live domain, after deploy)
 - [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending.
@@ -164,3 +169,6 @@ repository); doc.jspassgen.com only 301s there, a zone rule.
 - 2026-12-08: PR #10 merged (06a18e8). `curl https://jspassgen.com/`
   answers 200 from Cloudflare, still naming jspassgen 0.0.24; PR #11
   moves the facts to 0.0.25.
+- 2026-12-08: PR #11 merged (5367b9f) and jspassgen.com 0.0.25
+  released. `curl https://jspassgen.com/` answers 200 from Cloudflare
+  with `softwareVersion` 0.0.25 and "0.0.25 on npm".

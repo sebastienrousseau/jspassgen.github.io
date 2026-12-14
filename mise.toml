@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Toolchain for this site. CI installs the same ssg release from its
 # checksummed archive (SSG_VERSION and SSG_SHA256 in
-# .github/workflows/*.yml); bump all of them together.
+# .github/workflows/*.yml); bump all of them together. reuse runs
+# `make reuse`: the release in the fsfe/reuse:6 image that
+# fsfe/reuse-action v6.0.0 runs in quality-gate.yml (6.3.0). mise
+# installs it with uv or pipx.
 [tools]
 "cargo:ssg" = "0.0.77"
+"pipx:reuse" = { version = "6.3.0", extras = "charset-normalizer" }

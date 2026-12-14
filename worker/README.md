@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # worker
 
 The Worker script deployed with the static site in `public/`

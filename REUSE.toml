@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Machine-readable licensing, per the REUSE specification (`make reuse`;
+# the quality gate runs reuse lint). Scripts, workflows and documents
+# carry an SPDX header that names their licence; this file adds the
+# copyright line to every file and gives the licence of the files that
+# carry no header. A new file needs a header or an entry here, or reuse
+# lint fails.
+
+version = 1
+SPDX-PackageName = "jspassgen.com"
+SPDX-PackageSupplier = "Sebastien Rousseau"
+SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/jspassgen.github.io"
+
+# Every file: the copyright holder. This entry gives no licence on
+# purpose, so a file without a header or an entry below fails the lint.
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+
+# Files that must stay as they are, so carry no header: the layouts (a
+# copy of themes/keystone), the pages and the static files the build
+# publishes, and the data and configuration files.
+[[annotations]]
+path = [
+  "_layouts/**",
+  "_posts/**",
+  "static/logo.svg",
+  "static/images/screenshot.png",
+  ".well-known/security.txt",
+  ".gitignore",
+  "VERSION",
+  "robots.txt",
+  "ssg.toml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
+# The files THIRD-PARTY.md lists as the Prism theme's or as adapted
+# from its repository: MIT, under the notice THIRD-PARTY.md keeps.
+# header.html, footer.html and index.html were written for this site.
+[[annotations]]
+path = [
+  "_layouts/404.html",
+  "_layouts/base.html",
+  "_layouts/main.js",
+  "_layouts/page.html",
+  "_layouts/skeletonic.min.css",
+  "_layouts/styles.css",
+  "_layouts/theme-init.js",
+  "scripts/anchor_headings.py",
+  "scripts/contrast.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "MIT"

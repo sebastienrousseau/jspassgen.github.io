@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-.PHONY: all build serve og-cards screenshot theme-sync clean help
+.PHONY: all build serve og-cards screenshot theme-sync reuse clean help
 
 all: build
 
@@ -9,6 +9,7 @@ help:
 	@echo "make og-cards - render each page's social card into _build/og/ for cloudcdn.pro"
 	@echo "make screenshot - render static/images/screenshot.png from the build"
 	@echo "make theme-sync THEME_DIR=<ssg-themes>/themes/keystone - copy _layouts/ from the theme"
+	@echo "make reuse  - check copyright and licence information on every file (REUSE)"
 	@echo "make clean  - remove build output"
 
 # contrast.py gates the colour tokens (WCAG AAA text, 3:1 UI); ssg's own
@@ -45,6 +46,13 @@ theme-sync:
 	rm -rf _layouts
 	cp -R "$(THEME_DIR)/_layouts" _layouts
 	@git --no-pager diff --stat -- _layouts
+
+# Every file needs copyright and licence information, from an SPDX
+# header or REUSE.toml, and LICENSES/ holds only SPDX licence texts.
+# reuse 6.3.0 comes from mise.toml; the quality gate runs the same lint
+# with fsfe/reuse-action.
+reuse:
+	reuse lint
 
 clean:
 	rm -rf public _build .cache

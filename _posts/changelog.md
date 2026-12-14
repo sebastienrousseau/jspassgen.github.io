@@ -2,8 +2,8 @@
 name: "jspassgen"
 short_name: "jspassgen"
 title: "Changelog: recent jspassgen releases | jspassgen"
-description: "What changed in recent jspassgen releases, from the repository's CHANGELOG: the web version's new host, build provenance and the scoped npm name."
-keywords: "jspassgen changelog, jspassgen release notes, jspassgen 0.0.25"
+description: "What changed in recent jspassgen releases, from the repository's CHANGELOG: entropy in formatted output, the web version's new host and build provenance."
+keywords: "jspassgen changelog, jspassgen release notes, jspassgen 0.0.26"
 author: "Sebastien Rousseau"
 date: "2026-10-26"
 news_publication_date: "2026-10-26"
@@ -22,7 +22,7 @@ app_os: "Node.js 22 or newer"
 app_language: "JavaScript"
 repo_url: "https://github.com/sebastienrousseau/jspassgen"
 download_url: "https://www.npmjs.com/package/@sebastienrousseau/jspassgen"
-app_version: "0.0.25"
+app_version: "0.0.26"
 app_license_url: "https://www.apache.org/licenses/LICENSE-2.0"
 app_license_url_alt: "https://opensource.org/licenses/MIT"
 author_type: "Person"
@@ -81,6 +81,24 @@ copyright_holder: "Sebastien Rousseau"
 licence_note: "jspassgen is free software under the Apache License 2.0 or the MIT licence, at your option."
 footer_tagline: "Made with ❤️ in London."
 ---
+## 0.0.26, 10 December 2026
+
+- **Entropy in formatted output:** the command line's `--format json`,
+  `yaml` and `csv` now report the entropy of how each result was
+  generated, as the default output does, instead of an estimate from
+  its characters. Six diceware words had shown about 269 bits instead
+  of 78, rated `maximum` instead of `medium`.
+- **Word list credit:** a `NOTICE` file credits the EFF Large Wordlist,
+  which the passphrases draw from, under CC BY 4.0. The npm package
+  ships it, and the web version's footer credits the list.
+- **Checking a release:** the
+  [security policy](https://github.com/sebastienrousseau/jspassgen/security/policy)
+  says how to check a release's checksums and build provenance, the
+  npm registry signatures, the tag's signature against the
+  maintainer's SSH signing keys, and a rebuild from the tag that gives
+  the same tarball.
+- **No API change:** the package exposes the same API as 0.0.25.
+
 ## 0.0.25, 7 December 2026
 
 - **Web version on Cloudflare:** the web version moves from GitHub Pages
