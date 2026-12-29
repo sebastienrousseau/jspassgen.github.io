@@ -15,6 +15,9 @@ at docs.jspassgen.com (the `jspassgen-docs` Worker, from the jspassgen
 repository); doc.jspassgen.com only 301s there, a zone rule.
 
 ## 1. Hosting and deploy
+- [x] Workers named by product and type
+  (2026-12-29: `jspassgen` is now `jspassgen-site` and `jspassgen-preview` is now
+  `jspassgen-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route jspassgen.com/*
   (`wrangler.jsonc`: `jspassgen-preview` on workers.dev, `env.production`
   `jspassgen` with route `jspassgen.com/*`, zone_name `jspassgen.com`;
