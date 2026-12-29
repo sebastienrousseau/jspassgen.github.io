@@ -4,6 +4,14 @@
 
 All notable changes to jspassgen.com are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- The Cloudflare Workers say what they are: `jspassgen` is now `jspassgen-site` and
+  `jspassgen-preview` is now `jspassgen-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.26] - 2026-12-10
 
 ### Changed

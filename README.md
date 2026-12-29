@@ -142,7 +142,7 @@ each README's Capabilities at a glance says what works today.
 | Build | ssg compiles `_posts/` with `_layouts/` into `public/` | Stable |
 | Colour | `scripts/contrast.py` holds every text pair to 7:1 and every UI pair to 3:1, in light and both dark blocks, including any rule that sets both `color` and `background` | Enforced in CI |
 | Checks | ssg quality gate (10/10 required), heading anchors, cross-page `#fragment` links, SRI hashes, `ssg audit` | Enforced in CI |
-| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets: a preview Worker on workers.dev from `feat/**` pushes, the `jspassgen` Worker on `jspassgen.com/*` from `main`; nothing built is committed | Stable |
+| Deploy | GitHub Actions builds and deploys to Cloudflare Workers static assets: a preview Worker on workers.dev from `feat/**` pushes, the `jspassgen-site` Worker on `jspassgen.com/*` from `main`; nothing built is committed | Stable |
 | Search | ssg's search widget in the header slot | Stable |
 | Structured data | WebSite, SoftwareApplication, Person, WebPage | Stable |
 | Images | Logo, favicon and Open Graph images served from cloudcdn.pro, none from this origin; `make og-cards` renders each page's 1200x630 card for upload | Enforced in CI |
@@ -228,8 +228,8 @@ every pull request into `main`; every file carries copyright and licence
 information, an SPDX header or an entry in `REUSE.toml`.
 `.github/workflows/deploy-cloudflare.yml` validates
 `wrangler.jsonc` with a dry run on pull requests, deploys `public/` to the
-`jspassgen-preview` Worker on workers.dev from `feat/**` pushes, and to
-the `jspassgen` Worker on the `jspassgen.com/*` route from `main`.
+`jspassgen-site-preview` Worker on workers.dev from `feat/**` pushes, and to
+the `jspassgen-site` Worker on the `jspassgen.com/*` route from `main`.
 `worker/notFound.js` answers `/404` with a 404 status. `.github/workflows/release.yml`
 runs on a pushed `v<version>` tag: `scripts/check-release-tag.sh` checks
 that the tag is signed, annotated with `jspassgen.com v<version>`,
